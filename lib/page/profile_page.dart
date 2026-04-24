@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-// import 'package:flutter_toast_allert/main.dart';
 import 'package:flutter_toast_allert/page/beranda_page.dart';
+import 'package:flutter_toast_allert/page/show_summary.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -14,17 +14,18 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   Widget build(BuildContext context) {
-    List<Widget> _page = [
+    List<Widget> page = [
       const BerandaPage(),
-      _buildProfileUI(), 
+      _buildProfileUI(context), 
     ];
 
     return Scaffold(
       backgroundColor: Colors.white,
-      body: _page[currentPage], 
+      body: page[currentPage], 
     );
   }
-  Widget _buildProfileUI() {
+
+  Widget _buildProfileUI(BuildContext context) {
     return SafeArea(
       child: SingleChildScrollView(
         padding: EdgeInsets.zero,
@@ -48,13 +49,29 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
             ),
             const SizedBox(height: 60),
-            const Text(
-              "Mattz",
-              style: TextStyle(
-                fontSize: 25,
-                color: Colors.blueGrey,
-                letterSpacing: 2.0,
-                fontWeight: FontWeight.w400,
+            
+            InkWell(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ShowSummaryPage(
+                      summary: GlobalData.summary,
+                      experience: GlobalData.experience,
+                    ),
+                  ),
+                );
+              },
+              child: const Text(
+                "Mattz",
+                style: TextStyle(
+                  fontSize: 25,
+                  color: Colors.blueGrey,
+                  letterSpacing: 2.0,
+                  fontWeight: FontWeight.w400,
+                  decoration: TextDecoration.underline, 
+                  decorationColor: Colors.blueGrey,
+                ),
               ),
             ),
             const SizedBox(height: 10),
@@ -128,10 +145,10 @@ class _ProfilePageState extends State<ProfilePage> {
                               fontSize: 20,
                               fontWeight: FontWeight.w300,
                             ),
-                          )
+                          ),
                         ],
                       ),
-                    )
+                    ),
                   ],
                 ),
               ),
